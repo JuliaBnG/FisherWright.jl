@@ -10,7 +10,7 @@ using FisherWright: fisher_wright, muts2bitarray, extract_chip_bitarray, merge_s
     _draw_parents!, _mate!, FitnessLoci, fitness_loci, SiteFitness, _log_fitness, _selected,
     _meiosis!, _meiosis_selected!, _sel_mutation!, TraitLoci, trait_loci, TraitFitness, Stabilizing,
     Directional, _genotypic_value, _genotypic_value!, ntraits, SexSpecific, FamilySize, Hierarchical, Monoecious, AvoidRelatives, CustomMating,
-    _record_families!, _related, _RECORD_FIELDS
+    _record_families!, _related
 using Distributions: Gamma, Exponential, Normal, Chisq, quantile
 import FisherWright: _fitness!
 using BnGStructs
@@ -2534,13 +2534,7 @@ end
     # Test using a small generic species
     sp = GenericSpecies("Mini", UInt32[100_000, 100_000]; M = 50_000_000)
     res = fisher_wright(sp, 20, 30, 1.0; result=true)
-    # the form without a size: deprecated; it needs a species that has one
-    if hasfield(Species, :nid)                     # BnGStructs 0.3
-        old = GenericSpecies("Old", 20, UInt32[100_000, 100_000]; M = 50_000_000)
-        @test fisher_wright(old, 5; rng = Xoshiro(1))[1] == fisher_wright(old, 20, 5; rng = Xoshiro(1))[1]
-    else                                           # BnGStructs 0.4: no population size
-        @test_throws ArgumentError fisher_wright(sp, 5)
-    end
+    @test_throws MethodError fisher_wright(sp, 5)   # the population size is required (1.0)
     @test res isa FisherWrightResult
     @test length(res.active_haplotypes) == 40
     @test res.chromosome_ends == UInt32[100_000, 200_000]
@@ -3253,32 +3247,11 @@ end
     @test :records in propertynames(res) && !(:census in propertynames(res))
 end
 
-@testset "Deprecated result fields and constructors" begin
-    chr = [10_000]
-    loci = trait_loci(chr, 20; a=0.1, μ=1e-3, rng=Xoshiro(1))
-    res = fisher_wright(20, 6, chr, 1.0; mut_base=1e4, result=true, pedigree=2, rng=Xoshiro(2),
-        fitness=TraitFitness(loci; σe=0.5, fitness=Directional(0.2)))
-    # The record fields of 0.9, read through the result: the same arrays.
-    @test_deprecated res.census
-    if Base.JLOptions().depwarn != 2
-        quiet(f) = Base.CoreLogging.with_logger(f, Base.CoreLogging.NullLogger())
-        for f in _RECORD_FIELDS
-            @test quiet(() -> getproperty(res, f)) === getfield(res.records, f)
-        end
-        @test_throws Exception res.mate_correlation   # never a field of the result (FieldError from Julia 1.12)
-        R = res.records
-        old = quiet(() -> FisherWrightResult(res.active_haplotypes, res.chromosome_ends, res.substitutions,
-            R.census, R.males, res.selected_haplotypes, res.selected_substitutions, R.mean_fitness,
-            R.mean_log_fitness, R.var_log_fitness, R.mean_genotypic, R.var_genotypic, R.mean_phenotypic,
-            R.var_phenotypic, R.paternal_pairs, R.maternal_pairs, R.selfing, R.related_matings, res.first_id,
-            res.pedigree))
-        @test isequal(old, res)
-        five = quiet(() -> FisherWrightResult(res.active_haplotypes, res.chromosome_ends, res.substitutions,
-            R.census, R.males))
-        @test isequal(five.records, GenerationRecords(; census=R.census, males=R.males))
-        @test five.first_id == 1 && nrow(five.pedigree) == 0 && all(isempty, five.selected_haplotypes)
-    end
-    @test_deprecated FisherWrightResult(res.active_haplotypes, res.chromosome_ends, res.substitutions,
+@testset "Result fields of 0.9 removed (1.0)" begin
+    res = fisher_wright(20, 6, [10_000], 1.0; mut_base=1e4, result=true, rng=Xoshiro(2))
+    @test_throws Exception res.census
+    @test res.records.census == fill(20, 7)
+    @test_throws MethodError FisherWrightResult(res.active_haplotypes, res.chromosome_ends, res.substitutions,
         res.records.census, res.records.males)
 end
 

@@ -77,8 +77,9 @@ The fields of `result.records`, one entry per generation:
 | `related_matings` | Under `AvoidRelatives`, offspring of relatives that could not be avoided, per generation; 0 otherwise. |
 | `mate_correlation` | Under `Assortative`, the realized correlation of the phenotypes of sire and dam, per generation; `NaN` otherwise. |
 
-Before version 0.10 these were fields of the result itself. `result.census`
-and the other names still work, with a deprecation warning, until 1.0.
+Before version 0.10 these were fields of the result itself; from 0.10 to
+0.11 `result.census` and the other names still worked, with a deprecation
+warning. They were removed in 1.0.
 
 Convert a structured result to a `BnGStructs.Haplotype` and the
 `BnGStructs.VariantMap` of its loci (genome-wide positions, chromosomes,

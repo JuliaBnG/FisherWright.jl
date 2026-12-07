@@ -31,6 +31,7 @@ makedocs(
             "Validation: admixture pulse" => "manual/validation-admixture.md",
         ],
         "Changes since the JOSS paper" => "joss.md",
+        "Public API and stability" => "stability.md",
         "API reference" => "api.md",
         "API reference: population models" => "api-models.md",
     ],

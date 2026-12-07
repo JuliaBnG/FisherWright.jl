@@ -105,7 +105,8 @@ Most code written for 0.4 runs unchanged. These changes can break it:
   hold one entry per generation (`census`, `males`, the fitness and
   trait records, family sizes) moved into `result.records`. The fields
   of 0.4 (`active_haplotypes`, `chromosome_ends`, `substitutions`) are
-  where they were. The positional constructors are deprecated; use
+  where they were. The positional constructors with the record fields,
+  deprecated in 0.10, were removed in 1.0; use
   `FisherWrightResult(haps, ends, subs)`, which 0.4 also had.
 - **`to_haplotype(result)`** (0.10) returns a `BnGStructs.VariantMap`
   instead of a `DataFrame`, with the same columns; the haplotypes are

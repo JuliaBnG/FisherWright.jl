@@ -1,0 +1,36 @@
+======================================================================================
+ FisherWright.jl validation of assortative mating against Bulmer's recursion
+ N = 2000, K = 1000 free loci, V_a = 1, V_E = 1.0, T = 15, no mutation; reps = 200, seed = 11,
+ threads = 16. A check fails when |z| > 3.5
+======================================================================================
+
+  ρ = 0.5  (128 s); realized mate correlation 0.4989 (generation 1) 0.4992 (generation 15); K_eff 316
+                                           simulated   expected        z
+  one-step residual              -0.00046 ± 0.00082     0.00000    -0.57  pass
+  V_A, generation 2 - recursion   -0.00059 ± 0.00256     0.00000    -0.23  pass
+  V_A, generation 5 - recursion   -0.00090 ± 0.00401     0.00000    -0.22  pass
+  V_A, generation 15 - recursion   -0.00059 ± 0.00409     0.00000    -0.14  pass
+  change of the mean             -0.00384 ± 0.00684     0.00000    -0.56  pass
+  V_A at generation 15: 1.3976; recursion 1.3982; its equilibrium for m = 0.4992: 1.4067 (random mating: 0.9962)
+
+  ρ = 0.8  (126 s); realized mate correlation 0.7978 (generation 1) 0.7989 (generation 15); K_eff 318
+                                           simulated   expected        z
+  one-step residual               0.00097 ± 0.00101     0.00000     0.96  pass
+  V_A, generation 2 - recursion   -0.00313 ± 0.00295     0.00000    -1.06  pass
+  V_A, generation 5 - recursion    0.00991 ± 0.00605     0.00000     1.64  pass
+  V_A, generation 15 - recursion    0.00940 ± 0.00776     0.00000     1.21  pass
+  change of the mean              0.01558 ± 0.00731     0.00000     2.13  pass
+  V_A at generation 15: 2.0811; recursion 2.0717; its equilibrium for m = 0.7989: 2.2166 (random mating: 0.9962)
+
+  ρ = -0.5  (128 s); realized mate correlation -0.4994 (generation 1) -0.4985 (generation 15); K_eff 317
+                                           simulated   expected        z
+  one-step residual               0.00064 ± 0.00049     0.00000     1.32  pass
+  V_A, generation 2 - recursion    0.00197 ± 0.00191     0.00000     1.03  pass
+  V_A, generation 5 - recursion   -0.00012 ± 0.00198     0.00000    -0.06  pass
+  V_A, generation 15 - recursion   -0.00250 ± 0.00181     0.00000    -1.38  pass
+  change of the mean             -0.00409 ± 0.00577     0.00000    -0.71  pass
+  V_A at generation 15: 0.8118; recursion 0.8143; its equilibrium for m = -0.4985: 0.8142 (random mating: 0.9964)
+
+======================================================================================
+ All checks passed.
+======================================================================================
