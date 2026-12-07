@@ -187,41 +187,6 @@ FisherWrightResult(
 ) = FisherWrightResult(active_haplotypes, chromosome_ends, substitutions, selected_haplotypes,
     selected_substitutions, records, first_id, pedigree)
 
-# The positional constructors of 0.9 (5 to 20 arguments, the record fields
-# in the result), deprecated.
-# The record fields that were fields of the result in 0.9 (later record
-# fields were never read through the result).
-const _RECORD_FIELDS = (:census, :males, :mean_fitness, :mean_log_fitness, :var_log_fitness, :mean_genotypic,
-    :var_genotypic, :mean_phenotypic, :var_phenotypic, :paternal_pairs, :maternal_pairs, :selfing, :related_matings)
-const _OLD_POSITIONAL = (:census, :males, :selected_haplotypes, :selected_substitutions, :mean_fitness,
-    :mean_log_fitness, :var_log_fitness, :mean_genotypic, :var_genotypic, :mean_phenotypic, :var_phenotypic,
-    :paternal_pairs, :maternal_pairs, :selfing, :related_matings, :first_id, :pedigree)
-function FisherWrightResult(active_haplotypes, chromosome_ends, substitutions, census, males, rest...)
-    Base.depwarn("the positional FisherWrightResult constructor with the record fields is deprecated; " *
-        "use FisherWrightResult(haps, ends, subs; records = GenerationRecords(; census, males, ...), ...)",
-        :FisherWrightResult)
-    length(rest) <= 15 || throw(MethodError(FisherWrightResult,
-        (active_haplotypes, chromosome_ends, substitutions, census, males, rest...)))
-    kw = Dict{Symbol,Any}(zip(_OLD_POSITIONAL, (census, males, rest...)))
-    sel = get(kw, :selected_haplotypes, [UInt32[] for _ in active_haplotypes])
-    ssubs = get(kw, :selected_substitutions, UInt32[])
-    first_id = get(kw, :first_id, 1)
-    pedigree = get(kw, :pedigree, _empty_pedigree())
-    rkw = (k => v for (k, v) in kw if k in _RECORD_FIELDS)
-    T = haskey(kw, :mean_genotypic) ? size(kw[:mean_genotypic], 1) : 1
-    return FisherWrightResult(active_haplotypes, chromosome_ends, substitutions, sel, ssubs,
-        GenerationRecords(; ntraits=T, rkw...), first_id, pedigree)
-end
-
-# The record fields of 0.9, read through the result: deprecated.
-@inline function Base.getproperty(r::FisherWrightResult, s::Symbol)
-    if s in _RECORD_FIELDS
-        Base.depwarn("result.$s is deprecated; use result.records.$s", :getproperty)
-        return getfield(getfield(r, :records), s)
-    end
-    return getfield(r, s)
-end
-
 Base.:(==)(a::FisherWrightResult, b::FisherWrightResult) =
     all(f -> getfield(a, f) == getfield(b, f), fieldnames(FisherWrightResult))
 Base.isequal(a::FisherWrightResult, b::FisherWrightResult) =

@@ -749,6 +749,22 @@ assortative mating (`validate-assortative.jl`).
 Seeded output of the other schemes is unchanged (52 configurations
 against 0.10.0).
 
+## Changes in v1.0.0
+
+No new model, and seeded output is unchanged from 0.11.0. Version 1.0.0
+freezes the public API (the exported names), seeded output within 1.x,
+and result-file format version 2; see "Public API and stability" in the
+manual.
+
+**Breaking changes.**
+
+- The deprecations of 0.10 are removed: `result.census` and the other
+  record fields read through the result (use `result.records.census`),
+  the positional `FisherWrightResult` constructors with the record
+  fields (use `FisherWrightResult(haps, ends, subs; records, …)`), and
+  `fisher_wright(sp, nt[, mr])` (use `fisher_wright(sp, ne, nt[, mr])`).
+- Requires BnGStructs 0.4 (0.3 is dropped).
+
 ## Contributing and support
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and questions go to the

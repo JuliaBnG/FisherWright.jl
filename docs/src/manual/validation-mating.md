@@ -336,6 +336,20 @@ using Markdown, FisherWright
 Markdown.MD(Markdown.Code("text", read(joinpath(pkgdir(FisherWright), "docs", "src", "validation", "validate-assortative-seed7.txt"), String)))
 ```
 
+### Results, 200 replicates, seed 11 (1.0 check)
+
+```@eval
+using Markdown, FisherWright
+Markdown.MD(Markdown.Code("text", read(joinpath(pkgdir(FisherWright), "docs", "src", "validation", "validate-assortative-seed11.txt"), String)))
+```
+
+### Results, 200 replicates, seed 13 (1.0 check)
+
+```@eval
+using Markdown, FisherWright
+Markdown.MD(Markdown.Code("text", read(joinpath(pkgdir(FisherWright), "docs", "src", "validation", "validate-assortative-seed13.txt"), String)))
+```
+
 ### Reading the results
 
 All 30 checks pass; the largest ``|z|`` is 2.55. The realized
@@ -365,6 +379,22 @@ below the recursion in both seeds (z −1.44 and −2.05, combined −2.5,
 checks. The recursion leaves out the departure of the regression of
 ``A`` on ``P`` from linearity, and with 30 checks a combined ``|z|`` of
 2.5 is not unusual, so this is recorded here rather than explained.
+
+Before 1.0 the script was run with two more seeds, 11 and 13 (with
+0.11.0; the simulation code of 1.0 is the same). All 30 checks pass
+again; the largest ``|z|`` is 2.13. At ``ρ = -0.5``, ``V_A`` at
+generation 15 is below the recursion again with seed 11 (z −1.38) and
+close to it with seed 13 (z −0.29). Over the four seeds (800 replicates)
+the deviation is −0.00245 ± 0.00096 (z −2.55), about 0.3 % of ``V_A``,
+and the seeds agree with each other (Cochran's Q 1.7 on 3 degrees of
+freedom). So the shortfall is small but probably real. It is absent
+from the one-step residual and at generations 2 and 5, so it builds up
+over generations, as an approximation in the recursion would (the
+linear regression of ``A`` on ``P``, the within-locus share
+``1/K_{eff}``), rather than appearing as an error in a single
+generation. It is a known limit of the reference at the 0.3 % level,
+not a failed check. The changes of the mean combined over the four
+seeds have z −1.3, 2.3 and 0.0 at ``ρ = 0.5``, 0.8 and −0.5.
 
 ### Assortative mating script
 

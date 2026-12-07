@@ -244,10 +244,8 @@ Simulate a diploid Fisher-Wright population using species parameters from a
 
 The chromosome lengths and their genetic lengths are taken from `sp`
 (`chr = sp.chromosome`, `morgan = sp.morgan`, which BnGStructs defaults to
-`sp.chromosome ./ sp.M`; with BnGStructs 0.2 `sp.chromosome ./ sp.M`); the
-population size
-`ne` is given, as a species carries none (BnGStructs 0.4 removed
-`Species.nid`).
+`sp.chromosome ./ sp.M`); the population size `ne` is given, as a species
+carries none.
 
 # Arguments
 - `sp::Species`: Species definition from `BnGStructs` specifying chromosome lengths (`chromosome`) and genetic lengths (`morgan`).
@@ -319,20 +317,4 @@ function fisher_wright(
         progress_interval = progress_interval,
         rng = rng,
     )
-end
-
-"""
-    fisher_wright(sp::Species, nt::Integer, mr::Float64 = 1.0; kw...)
-
-Deprecated: the population size came from `sp.nid`, which BnGStructs 0.4
-removed. Use `fisher_wright(sp, ne, nt, mr; kw...)`. With BnGStructs 0.3
-and a species that has a size this still runs (with a deprecation
-warning); otherwise it throws an `ArgumentError`.
-"""
-function fisher_wright(sp::Species, nt::Integer, mr::Float64 = 1.0; kw...)
-    hasfield(Species, :nid) && getfield(sp, :nid) > 0 || throw(ArgumentError(
-        "the species carries no population size; call fisher_wright(sp, ne, nt[, mr])"))
-    Base.depwarn("fisher_wright(sp, nt[, mr]) is deprecated; pass the population size: " *
-                 "fisher_wright(sp, ne, nt[, mr])", :fisher_wright)
-    return fisher_wright(sp, Int(getfield(sp, :nid)), nt, mr; kw...)
 end
